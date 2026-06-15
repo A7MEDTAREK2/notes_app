@@ -2,7 +2,7 @@ name: app_notes
 description: "A new Flutter project."
 publish_to: 'none'
 
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.11.0
@@ -19,7 +19,6 @@ dependencies:
   cloud_firestore: ^6.4.1
   lottie: ^3.3.3
 
-  # 🟢 باكدجات الـ UI والـ Localization والخطوط في مكانها الصحيح
   easy_localization: any
   intl: any
   google_fonts: ^6.2.1
@@ -30,6 +29,12 @@ dev_dependencies:
   flutter_test:
     sdk: flutter
   flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.13.1
+
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/icon.png"
 
 flutter:
   uses-material-design: true
@@ -38,3 +43,4 @@ flutter:
     - assets/
     - assets/animation/
     - assets/translation/
+    - assets/icon/

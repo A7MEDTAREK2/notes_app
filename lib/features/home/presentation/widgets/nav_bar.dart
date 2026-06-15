@@ -1,3 +1,4 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -13,6 +14,7 @@ class BottomNavBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    context.locale;
     return BottomAppBar(
       shape: const CircularNotchedRectangle(),
       notchMargin: 8,
@@ -23,14 +25,14 @@ class BottomNavBar extends StatelessWidget {
         children: [
           _NavItem(
             icon: Icons.home_outlined,
-            label: "home",
+            label: "home".tr(),
             isSelected: currentIndex == 0,
             onTap: () => onTap(0),
           ),
           const SizedBox(width: 48),
           _NavItem(
             icon: Icons.settings_outlined,
-            label: "setting",
+            label: "setting".tr(),
             isSelected: currentIndex == 1,
             onTap: () => onTap(1),
           ),

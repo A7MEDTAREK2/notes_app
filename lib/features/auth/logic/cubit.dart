@@ -64,9 +64,32 @@ accessToken: googleAuth.accessToken,
 );
 await FirebaseAuth.instance.signInWithCredential(credential);
 emit(AuthSuccessState());
-} catch (e) {
+}
+
+
+catch (e) {
 print("=============== Google SIgn In Error $e");
 emit(AuthErrorState(em: e.toString()));
     }
   }
+  Future<void> logOut() async {
+    emit(AuthLoadingState());
+    try {
+      // 1. تسجيل الخروج من فيربيز
+      await FirebaseAuth.instance.signOut();
+
+      // 2. تصفير كاش جوجل تماماً عشان يظهر الدايلوج المرة الجاية
+      final GoogleSignIn googleSignIn = GoogleSignIn();
+      if (await googleSignIn.isSignedIn()) {
+        await googleSignIn.signOut();
+        await googleSignIn.disconnect();
+      }
+
+      emit(AuthInitialState()); // نرجع الحالة للبداية بعد الخروج
+    } catch (e) {
+      print("=============== LogOut Error $e");
+      emit(AuthErrorState(em: e.toString()));
+    }
+  }
+
 }

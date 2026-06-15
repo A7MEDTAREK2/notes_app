@@ -1,14 +1,16 @@
 import 'package:app_notes/core/utils/colors%20manegments.dart';
+import 'package:app_notes/core/widgets/main_layout.dart';
 import 'package:app_notes/features/auth/presentation/screens/signup.dart';
 import 'package:easy_localization/easy_localization.dart';
+import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-
+import 'core/theme/theming.dart';
 import 'features/auth/logic/cubit.dart';
-
 import 'features/auth/presentation/screens/login.dart';
+import 'features/splash/splash.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -16,15 +18,11 @@ void main() async {
   await EasyLocalization.ensureInitialized();
 
   runApp(
-
     EasyLocalization(
       supportedLocales: const [Locale('ar'), Locale('en')],
       path: 'assets/translation',
       fallbackLocale: const Locale('ar'),
-      child: BlocProvider(
-        create: (context) => AuthCubit(),
-        child: const MyApp(),
-      ),
+      child: const MyApp(),
     ),
   );
 }
@@ -32,21 +30,70 @@ void main() async {
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
 
-  // This widget is the root of your application.
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      localizationsDelegates: context.localizationDelegates,
-      supportedLocales: context.supportedLocales,
-      locale: context.locale,
-      theme: ThemeData(
-        colorScheme: .fromSeed(seedColor: Colors.deepPurple),
-        scaffoldBackgroundColor: Colorsmanegments.backgroundapp3,
-      ),
-      debugShowCheckedModeBanner: false,
+    return MultiBlocProvider(
+      providers: [
+        BlocProvider(create: (context) => AuthCubit()),
+        BlocProvider(create: (context) => ThemeCubit()..loadTheme()),
+      ],
+      child: BlocBuilder<ThemeCubit, ThemeData>(
+        builder: (context, currentTheme) {
+          return MaterialApp(
+            title: 'App Notes',
+            localizationsDelegates: context.localizationDelegates,
+            supportedLocales: context.supportedLocales,
+            locale: context.locale,
+            debugShowCheckedModeBanner: false,
+            theme: currentTheme,
 
-      home: Login(),
+            home: const SplashScreen(),
+          );
+        },
+      ),
     );
   }
 }
+class AuthGate extends StatelessWidget {
+
+const AuthGate({super.key});
+
+
+
+@override
+
+Widget build(BuildContext context) {
+
+return StreamBuilder<User?>(
+
+stream: FirebaseAuth.instance.authStateChanges(),
+
+builder: (context, snapshot) {
+
+if (snapshot.connectionState == ConnectionState.waiting) {
+
+return const Scaffold(
+
+body: Center(child: CircularProgressIndicator()),
+
+);
+
+}
+
+
+
+if (snapshot.hasData) {
+
+return const MainLayout();
+
+}
+
+
+
+return Login();
+
+},
+
+);
+
+}}

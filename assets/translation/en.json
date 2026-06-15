@@ -39,8 +39,14 @@
   "theme_dark": "Dark",
   "setting_lang": "Language",
   "lang_name": "English",
-  "app_version": "Version 1.0.0",
+  "app_version": "Version 1.0.1",
   "logout_btn": "Log Out",
 
-  "home_hello": "Hello, "
+  "home_hello": "Hello, ",
+  "password_mismatch": "Passwords do not match! ❌",
+  "logout_success": "Logged out successfully 👋",
+  "profile_now": "Account",
+  "setting": "setting",
+  "home": "home",
+  "no_notes_found":  "no_notes_found"
 }

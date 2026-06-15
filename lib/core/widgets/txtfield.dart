@@ -18,8 +18,8 @@ class Txtfield extends StatefulWidget {
     this.prefixIcon,
     required this.controller,
     this.isPassword = false,
-    this.maxLines=1,
-    this.minLines=1
+    this.maxLines = 1,
+    this.minLines = 1,
   });
 
   @override
@@ -31,27 +31,40 @@ class _TxtfieldState extends State<Txtfield> {
 
   @override
   Widget build(BuildContext context) {
-    return TextFormField( maxLines: widget.isPassword ? 1 : widget.maxLines,
+    final isDark = Theme.of(context).brightness == Brightness.dark;
+    final iconColor = isDark ? Colors.white60 : Colors.grey;
+
+    return TextFormField(
+      maxLines: widget.isPassword ? 1 : widget.maxLines,
       minLines: widget.minLines,
       controller: widget.controller,
       obscureText: widget.isPassword ? obscureText : false,
+      style: TextStyle(color: isDark ? Colors.white : Colors.black), // ✅ نص الكتابة
       decoration: InputDecoration(
         hintText: widget.hintText.tr(),
-        hintStyle: TxtStyle.size12w400black,
+        hintStyle: TextStyle(
+          fontSize: 12,
+          color: isDark ? Colors.white38 : Colors.black54,
+        ),
         filled: true,
-        fillColor: Colorsmanegments.field,
+        fillColor: isDark ? Colorsmanegments.fieldDark : Colorsmanegments.field, // ✅
         border: OutlineInputBorder(
           borderRadius: BorderRadius.circular(8),
-
-
+          borderSide: BorderSide.none,
         ),
-        prefixIcon: widget.prefixIcon,
+        prefixIcon: widget.prefixIcon != null
+            ? IconTheme(
+          data: IconThemeData(color: iconColor), // ✅ يلون أي أيقونة جواه
+          child: widget.prefixIcon!,
+        )
+            : null,
         suffixIcon: widget.isPassword
             ? IconButton(
           icon: Icon(
             obscureText
                 ? Icons.visibility_off_outlined
                 : Icons.visibility,
+            color: iconColor, // ✅
           ),
           onPressed: () {
             setState(() {

@@ -20,7 +20,7 @@ class _MainLayoutState extends State<MainLayout> {
 
   final List<Widget> _screens = [
     const HomeScreen(),
-    const Setting(),
+     Setting(),
   ];
 
 @override

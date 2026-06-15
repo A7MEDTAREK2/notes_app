@@ -39,8 +39,14 @@
   "theme_dark": "داكن",
   "setting_lang": "اللغة",
   "lang_name": "العربية",
-  "app_version": "الإصدار 1.0.0",
+  "app_version": "الإصدار 1.0.1",
   "logout_btn": "تسجيل الخروج",
 
-  "home_hello": "يا هلا، "
+  "home_hello": "يا هلا، ",
+  "password_mismatch": "كلمتا المرور غير متطابقتين! ❌",
+  "logout_success": "تم تسجيل الخروج بنجاح 👋",
+  "profile_now": "الحساب الحالي",
+  "setting": "الإعدادات",
+  "home": "الرئسيه",
+  "no_notes_found" : "مفيش ملاحظات"
 }
