@@ -30,3 +30,13 @@ This project is built following industry-standard practices to ensure scalabilit
 - **Local Storage:** Efficient local caching for managing notes offline.
 
 ---
+
+
+---
+
+## 🎬 App Walkthrough & Animations
+*Here is a full demonstration of the app flow, responsive UI, and smooth transitions:*
+
+<p align="center">
+  <video src="https://github.com/user-attachments/assets/1d553992-d714-41ff-b0b7-f6aa38a16d62ا" width="50%" controls></video>
+</p>
